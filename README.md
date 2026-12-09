@@ -41,18 +41,17 @@
 ## 🏗️ Arquitetura
 
 ```
-sales_intelligence_dashboard/
+sales-intelligence-dashboard/
 ├── app.py               # Entrada Streamlit + roteamento por importlib
 ├── db.py                # Camada de acesso a dados (todas as queries SQL)
 ├── generate_data.py     # Gerador de dados sintéticos (18 meses, B2B)
+├── overview.py          # Visão Geral
+├── products.py          # Produtos
+├── customers.py         # Clientes
+├── intelligence.py      # Onde Perdemos Dinheiro
 ├── requirements.txt
-├── data/
-│   └── sales.db         # Gerado automaticamente no primeiro run (gitignored)
-└── pages/
-    ├── overview.py      # Visão Geral
-    ├── products.py      # Produtos
-    ├── customers.py     # Clientes
-    └── intelligence.py  # Onde Perdemos Dinheiro
+└── data/
+    └── sales.db         # Gerado automaticamente no primeiro run (gitignored)
 ```
 
 ### Pipeline de dados
@@ -71,7 +70,7 @@ SQL Views (analytics layer)
 
 db.py  →  funções que executam SQL e retornam DataFrames pandas
 
-pages/  →  apenas visualização (Streamlit + Plotly)
+overview.py, products.py, customers.py, intelligence.py  →  apenas visualização (Streamlit + Plotly)
 ```
 
 ### Decisões técnicas
@@ -123,5 +122,5 @@ O banco SQLite é gerado automaticamente na primeira execução. Nenhuma configu
 
 ## 📁 Outros projetos no portfólio
 
-- **[Rio Compras Pipeline](https://github.com/mesquitaRodrigo/rio-compras-pipeline)** — pipeline Airflow + dbt + PostgreSQL com dados abertos do governo RJ
-- **[Copa Analytics](https://github.com/mesquitaRodrigo/copa-analytics)** — pipeline em tempo real de audiência da Copa 2026 com YouTube API + Metabase
+- **[Compras Diretas RJ](https://github.com/mesquitaRodrigo/compras-diretas-rj)** — pipeline Airflow + dbt + PostgreSQL com dados abertos do governo RJ
+- **[Copa Analytics](https://github.com/mesquitaRodrigo/Copa-Analytics-audience)** — pipeline em tempo real de audiência da Copa 2026 com YouTube API + Metabase
