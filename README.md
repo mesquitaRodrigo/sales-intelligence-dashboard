@@ -58,7 +58,7 @@ sales-intelligence-dashboard/
 
 ```
 generate_data.py
-    └── Faker (pt_BR) → 120 clientes, 20 produtos, ~40k vendas, 18 meses
+    └── Faker (pt_BR) → 120 clientes, 20 produtos, ~2,6 mil vendas, 18 meses
     └── SQLite: products, customers, sales, monthly_targets
 
 SQL Views (analytics layer)
@@ -105,6 +105,16 @@ streamlit run app.py
 ```
 
 O banco SQLite é gerado automaticamente na primeira execução. Nenhuma configuração adicional necessária.
+
+---
+
+## 🧪 Testes
+
+```bash
+python -m pytest tests/ -v
+```
+
+Os testes usam pytest e cobrem a camada de dados sem precisar do Streamlit nem de banco externo: o banco SQLite é gerado num diretório temporário a cada sessão de testes. Cobertura: geração dos dados sintéticos (tabelas, volumes, segmentos, tetos de desconto), as views SQL (matemática de receita/lucro/margem, metas mensais, alertas de margem, churn) e a compilação dos arquivos-fonte.
 
 ---
 
